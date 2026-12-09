@@ -57,7 +57,10 @@ public final class VoidSafeDrops {
     }
 
     private static boolean voidBound(LivingEntity dead) {
-        return toKiller(AetheriaWorld.is(dead.level()), true, dead instanceof Player, groundDepth(dead.level(), dead.blockPosition()));
+        if (!AetheriaWorld.is(dead.level()) || dead instanceof Player) {
+            return false;
+        }
+        return toKiller(true, true, false, groundDepth(dead.level(), dead.blockPosition()));
     }
 
     private static void onDrops(LivingDropsEvent event) {
